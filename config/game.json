@@ -1,0 +1,24 @@
+{
+  "width": 390,
+  "laneH": 58,
+  "cols": 7,
+  "lives": 3,
+  "stepMs": 150,
+  "lanePoints": 10,
+  "shellPoints": 25,
+  "homePoints": 100,
+  "maxSize": 6,
+  "lanes": [
+    { "role": "start", "surface": "start", "hazards": 0, "shells": 0, "hazardSpeed": 0, "shellSpeed": 0, "hazardW": 0, "shellW": 0 },
+    { "role": "road", "surface": "sand", "hazards": 3, "shells": 0, "hazardSpeed": 68, "shellSpeed": 0, "hazardW": 46, "shellW": 0 },
+    { "role": "road", "surface": "water", "hazards": 0, "shells": 3, "hazardSpeed": 0, "shellSpeed": -52, "hazardW": 0, "shellW": 40 },
+    { "role": "road", "surface": "sand", "hazards": 3, "shells": 1, "hazardSpeed": -96, "shellSpeed": 44, "hazardW": 42, "shellW": 36 },
+    { "role": "road", "surface": "water", "hazards": 2, "shells": 2, "hazardSpeed": 110, "shellSpeed": -48, "hazardW": 40, "shellW": 42 },
+    { "role": "road", "surface": "sand", "hazards": 4, "shells": 0, "hazardSpeed": 84, "shellSpeed": 0, "hazardW": 34, "shellW": 0 },
+    { "role": "road", "surface": "water", "hazards": 2, "shells": 3, "hazardSpeed": -72, "shellSpeed": 58, "hazardW": 38, "shellW": 36 },
+    { "role": "road", "surface": "sand", "hazards": 3, "shells": 1, "hazardSpeed": 124, "shellSpeed": -36, "hazardW": 44, "shellW": 34 },
+    { "role": "road", "surface": "water", "hazards": 3, "shells": 2, "hazardSpeed": -88, "shellSpeed": 64, "hazardW": 36, "shellW": 40 },
+    { "role": "road", "surface": "sand", "hazards": 3, "shells": 0, "hazardSpeed": -140, "shellSpeed": 0, "hazardW": 40, "shellW": 0 },
+    { "role": "home", "surface": "pool", "hazards": 0, "shells": 0, "hazardSpeed": 0, "shellSpeed": 0, "hazardW": 0, "shellW": 0 }
+  ]
+}

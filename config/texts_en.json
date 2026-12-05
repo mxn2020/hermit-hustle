@@ -1,0 +1,14 @@
+{
+  "title": "Hermit Hustle",
+  "hint": "Step with arrows, swipe, or the pad. Shells grow you. Hazards crack a shell and cost a life.",
+  "over": "Washed out",
+  "again": "Try again",
+  "lives": "Lives",
+  "score": "Score",
+  "size": "Shell",
+  "best": "Best",
+  "cracked": "Shell cracked",
+  "pool": "Tide pool",
+  "grew": "New shell",
+  "shells": "Shells"
+}
