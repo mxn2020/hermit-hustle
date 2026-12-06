@@ -37,7 +37,8 @@ html, body {
   position: relative;
 }
 
-#top { padding: 8px 10px 4px; }
+#top { padding: 8px 10px 4px; position: relative; }
+#mute { position: absolute; top: 6px; right: 8px; min-height: 40px; min-width: 40px; font-size: 18px; background: var(--brand-surface); border: 1px solid var(--brand-border); padding: 0; }
 
 #title {
   margin: 0;
@@ -111,7 +112,7 @@ button {
   font-size: 16px;
 }
 
-#result {
+#result, #ready {
   position: absolute;
   inset: 0;
   z-index: 3;
@@ -122,7 +123,7 @@ button {
   padding: 16px;
 }
 
-#result[hidden] { display: none; }
+#result[hidden], #ready[hidden] { display: none; }
 
 .card {
   width: min(100%, 320px);
@@ -144,4 +145,35 @@ button {
   #title { font-size: 18px; }
   #hint { font-size: 12px; }
   #pad { grid-template-columns: 56px 56px 56px; }
+}
+
+#hint.quiet { display: none; }
+#steps { margin: 0 0 12px; padding-inline-start: 22px; text-align: start; display: grid; gap: 8px; color: var(--brand-text); }
+#start { width: 100%; background: var(--brand-accent); color: var(--brand-on-accent); font-size: 18px; font-weight: 700; }
+#flash { color: #b8860b !important; font-weight: 800; font-size: 22px; animation: pop 0.6s ease-out; }
+#flash[hidden] { display: none; }
+@keyframes pop { from { transform: scale(0.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+#again { width: 100%; font-weight: 700; min-height: 48px; }
+.card h2 { font-size: 22px; }
+#stats span { font-size: 15px; }
+
+/* Desktop and tablet landscape: the lane field fills the full height; the HUD sits in a side column. */
+@media (min-width: 900px) and (min-aspect-ratio: 5/4) {
+  #app { max-width: none; margin: 0; display: grid; grid-template-columns: 380px minmax(0, 1fr); grid-template-rows: auto 1fr; grid-template-areas: "top stage" "pad stage"; }
+  #top { grid-area: top; padding: 24px 20px 8px; }
+  #title { font-size: 34px; }
+  #hint { font-size: 17px; margin: 10px 0; }
+  #stats { flex-direction: column; gap: 8px; align-items: flex-start; }
+  #stats span { font-size: 20px; padding: 10px 14px; }
+  #toast { font-size: 18px; padding: 8px 12px; }
+  #mute { top: 24px; right: 20px; }
+  #stage { grid-area: stage; }
+  #pad { grid-area: pad; align-self: end; justify-content: start; padding: 20px; grid-template-columns: 72px 72px 72px; }
+  #pad button { min-height: 72px; }
+  #ready, #result { left: 380px; }
+}
+#toast[hidden] { display: none; }
+@media (min-width: 900px) and (min-aspect-ratio: 5/4) {
+  html, body { background: #0e4d5c; }
+  #stage { background: #0e4d5c; }
 }

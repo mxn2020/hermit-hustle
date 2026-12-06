@@ -2,6 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta name="theme-color" content="#d7efe8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
     <title>Hermit Hustle</title>
     <link rel="stylesheet" href="/src/style.css" />
@@ -10,6 +11,7 @@
     <div id="app">
       <header id="top">
         <h1 id="title">Hermit Hustle</h1>
+        <button id="mute" type="button" aria-label="Sound"></button>
         <p id="hint"></p>
         <div id="stats">
           <span id="score"></span>
@@ -26,9 +28,17 @@
         <button type="button" data-dir="down" aria-label="Down">▼</button>
         <button type="button" data-dir="right" aria-label="Right">▶</button>
       </div>
-      <div id="result" hidden>
+      <div id="ready" class="overlay">
+        <div class="card">
+          <h2 id="ready-title"></h2>
+          <ol id="steps"></ol>
+          <button id="start" type="button"></button>
+        </div>
+      </div>
+      <div id="result" class="overlay" hidden>
         <div class="card">
           <h2 id="result-title"></h2>
+          <p id="flash" hidden></p>
           <p id="result-body"></p>
           <button id="again" type="button"></button>
         </div>

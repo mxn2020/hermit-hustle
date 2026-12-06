@@ -1,11 +1,13 @@
 import Phaser from "phaser";
+import shell from "@geenius/shell";
+import { track } from "../platform/analytics";
 import { blip } from "../audio/tones";
 import { game } from "../sim/config";
 import { buildWorld } from "../sim/spawn";
-import { hop, tick } from "../sim/rules";
+import { begin, hop, tick } from "../sim/rules";
 import { loadSave, writeSave } from "../sim/save";
 import type { Phase, World } from "../sim/types";
-import { onHop, onRestart } from "../ui/bus";
+import { onHop, onRestart, onStart } from "../ui/bus";
 import { hideResult, paintHud, showResult } from "../ui/hud";
 import { paintActors } from "./drawActors";
 import { paintCrab } from "./drawCrab";
@@ -27,6 +29,8 @@ export class PlayScene extends Phaser.Scene {
   private crab!: Phaser.GameObjects.Graphics;
   private snap: Snap = { x: 0, lane: 0, size: 0, lives: 0, crossing: 0, phase: "play" };
   private storedBest = 0;
+  private runBest = 0;
+  paused = false;
 
   constructor() {
     super("play");
@@ -36,6 +40,7 @@ export class PlayScene extends Phaser.Scene {
     const save = loadSave();
     this.world = buildWorld(save.best, save.runs);
     this.storedBest = save.best;
+    this.runBest = save.best;
     this.bg = this.add.graphics();
     this.sprites = this.add.graphics();
     this.crab = this.add.graphics();
@@ -46,12 +51,15 @@ export class PlayScene extends Phaser.Scene {
     this.add.text(game.width / 2, this.world.h - 8, "BEACH", beach).setOrigin(0.5, 1);
     onHop((dir) => hop(this.world, dir));
     onRestart(() => this.restart());
+    onStart(() => this.begin());
     this.capture();
     paintHud(this.world);
   }
 
   update(time: number, delta: number): void {
-    tick(this.world, delta / 1000);
+    if (!this.paused) {
+      tick(this.world, delta / 1000);
+    }
     this.fx();
     this.persist();
     paintActors(this.sprites, this.world);
@@ -65,9 +73,19 @@ export class PlayScene extends Phaser.Scene {
     const runs = this.world.runs;
     this.world = buildWorld(best, runs);
     this.storedBest = best;
+    this.runBest = best;
     hideResult();
+    this.begin(true);
     this.capture();
     paintHud(this.world);
+  }
+
+  private begin(again = false): void {
+    begin(this.world);
+    this.world.player.phase = "play";
+    this.runBest = this.world.best;
+    shell.gameplay.start();
+    track("level_start", { level: 1, again });
   }
 
   private fx(): void {
@@ -92,7 +110,10 @@ export class PlayScene extends Phaser.Scene {
       this.world.runs += 1;
       writeSave(this.world.best, this.world.runs);
       this.storedBest = this.world.best;
-      showResult(this.world);
+      showResult(this.world, this.world.best > this.runBest);
+      shell.gameplay.stop();
+      track(this.world.crossing > 0 ? "level_complete" : "level_fail", { level: 1, score: this.world.player.score, crossings: this.world.crossing });
+      track("best_score", { value: this.world.best });
       return;
     }
     if (this.world.best > this.storedBest) {

@@ -25,3 +25,15 @@ export function emitRestart(): void {
     restartFn();
   }
 }
+
+let startFn: RestartFn | null = null;
+
+export function onStart(fn: RestartFn): void {
+  startFn = fn;
+}
+
+export function emitStart(): void {
+  if (startFn) {
+    startFn();
+  }
+}
