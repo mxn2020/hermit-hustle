@@ -23,6 +23,7 @@ export function buildWorld(best: number, runs: number): World {
     runs,
     speedMul: 1,
     crossing: 0,
+    playTime: 0,
     hopCd: 0,
     hopAnim: 0,
     hopX: 0,
@@ -39,7 +40,7 @@ export function buildWorld(best: number, runs: number): World {
       score: 0,
       shells: 0,
       maxLane: 0,
-      phase: "play",
+      phase: "ready",
       invuln: 0,
     },
   };

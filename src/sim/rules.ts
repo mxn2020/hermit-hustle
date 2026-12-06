@@ -22,13 +22,24 @@ export function hop(world: World, dir: Dir): void {
   stepLane(world, -1);
 }
 
+export function begin(world: World): void {
+  if (world.player.phase === "ready") {
+    world.player.phase = "play";
+  }
+}
+
 export function tick(world: World, dt: number): void {
   const step = Math.min(dt, 0.05);
+  if (world.player.phase === "play") {
+    world.playTime += step;
+  }
   world.hopCd = Math.max(0, world.hopCd - step);
   world.hopAnim = Math.max(0, world.hopAnim - step * 5);
   world.messageT = Math.max(0, world.messageT - step);
   world.player.invuln = Math.max(0, world.player.invuln - step);
-  moveActors(world, step);
+  if (world.player.phase !== "ready") {
+    moveActors(world, step);
+  }
   if (world.player.phase !== "play") {
     return;
   }

@@ -1,7 +1,7 @@
 export const SAVE_VERSION = 1;
 
 export type Dir = "up" | "down" | "left" | "right";
-export type Phase = "play" | "over";
+export type Phase = "ready" | "play" | "over";
 export type Surface = "start" | "sand" | "water" | "pool";
 export type Role = "start" | "road" | "home";
 
@@ -48,6 +48,13 @@ export interface Texts {
   pool: string;
   grew: string;
   shells: string;
+  start: string;
+  step1: string;
+  step2: string;
+  step3: string;
+  newBest: string;
+  sizeOf: string;
+  sound: string;
 }
 
 export interface Actor {
@@ -84,6 +91,7 @@ export interface World {
   runs: number;
   speedMul: number;
   crossing: number;
+  playTime: number;
   hopCd: number;
   hopAnim: number;
   hopX: number;

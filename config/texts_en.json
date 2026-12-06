@@ -1,6 +1,6 @@
 {
   "title": "Hermit Hustle",
-  "hint": "Step with arrows, swipe, or the pad. Shells grow you. Hazards crack a shell and cost a life.",
+  "hint": "Hop to the tide pool at the top.",
   "over": "Washed out",
   "again": "Try again",
   "lives": "Lives",
@@ -10,5 +10,12 @@
   "cracked": "Shell cracked",
   "pool": "Tide pool",
   "grew": "New shell",
-  "shells": "Shells"
+  "shells": "Shells",
+  "start": "Start",
+  "step1": "Hop up the lanes: arrows, swipe or the pad.",
+  "step2": "Grab shells to grow your shell (bigger shell, more points).",
+  "step3": "Cars crack your shell and cost a life. Three lives. Reach the tide pool!",
+  "newBest": "New best!",
+  "sizeOf": "of",
+  "sound": "Sound"
 }

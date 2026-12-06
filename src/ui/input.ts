@@ -1,6 +1,6 @@
 import { unlockAudio } from "../audio/tones";
 import type { Dir } from "../sim/types";
-import { emitHop, emitRestart } from "./bus";
+import { emitHop, emitRestart, emitStart } from "./bus";
 
 export function bindInput(): void {
   window.addEventListener("keydown", onKey);
@@ -22,6 +22,11 @@ function onKey(event: KeyboardEvent): void {
   if (dir) {
     event.preventDefault();
     tryHop(dir);
+    return;
+  }
+  if ((event.key === "Enter" || event.key === " ") && isOpen("#ready")) {
+    event.preventDefault();
+    emitStart();
     return;
   }
   if (event.key === "Enter" && !canPlay()) {
@@ -81,9 +86,13 @@ function tryHop(dir: Dir): void {
   emitHop(dir);
 }
 
+function isOpen(sel: string): boolean {
+  const panel = document.querySelector(sel);
+  return panel instanceof HTMLElement && !panel.hidden;
+}
+
 function canPlay(): boolean {
-  const panel = document.querySelector("#result");
-  return panel instanceof HTMLElement && panel.hidden;
+  return !isOpen("#result") && !isOpen("#ready");
 }
 
 function keyDir(key: string): Dir | null {

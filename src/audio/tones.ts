@@ -1,4 +1,21 @@
 let ctx: AudioContext | null = null;
+let muted = localStorage.getItem("hermit-hustle-mute") === "1";
+
+export function isMuted(): boolean {
+  return muted;
+}
+
+export function toggleMute(): boolean {
+  muted = !muted;
+  localStorage.setItem("hermit-hustle-mute", muted ? "1" : "0");
+  return muted;
+}
+
+export function suspendAudio(): void {
+  if (ctx && ctx.state === "running") {
+    void ctx.suspend();
+  }
+}
 
 function context(): AudioContext | null {
   const Ctx = window.AudioContext;
@@ -20,7 +37,7 @@ export function unlockAudio(): void {
 
 export function blip(freq: number, dur: number, gain: number): void {
   const audio = context();
-  if (!audio) {
+  if (muted || !audio) {
     return;
   }
   const osc = audio.createOscillator();
